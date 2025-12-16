@@ -1,0 +1,16 @@
+- name: Install Docker
+  hosts: labserver
+  become: true
+  roles:
+    - docker
+  tasks:
+    - name: Install prerequisite packages
+      apt:
+        name:
+          - apt-transport-https
+          - ca-certificates
+          - curl
+          - software-properties-common
+        state: present
+        update_cache: yes
+

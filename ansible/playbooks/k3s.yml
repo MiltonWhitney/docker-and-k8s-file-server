@@ -1,0 +1,7 @@
+# kubernetes install playbook
+---
+- name: Install k3s Kubernetes
+  hosts: k8s_master
+  become: true
+  roles:
+    - k3s
